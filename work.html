@@ -689,7 +689,6 @@
       <nav aria-label="Main navigation">
         <a href="index.html">Me</a>
         <a class="active" href="work.html">Copywriting</a>
-        
         <a href="poet-on-edge.html">Poet on Edge</a>
         <a href="contact.html">Contact</a>
       </nav>
@@ -1126,64 +1125,7 @@
 
   <!-- INSTAGRAM CAROUSEL SCRIPT -->
 
-  <script>
-    (() => {
-      const carousel = document.querySelector('[data-carousel]');
-      if (!carousel) return;
 
-      const image = carousel.querySelector('[data-carousel-image]');
-      const counter = carousel.querySelector('[data-carousel-counter]');
-      const prev = carousel.querySelector('.instagram-prev');
-      const next = carousel.querySelector('.instagram-next');
-      const dots = [...carousel.querySelectorAll('.instagram-dot')];
-      const thumbs = [...carousel.querySelectorAll('.instagram-thumb')];
-
-      const slides = [
-        'images/bluestone-slide-1.png',
-        'images/bluestone-slide-2.png',
-        'images/bluestone-slide-3.png',
-        'images/bluestone-slide-4.png',
-        'images/bluestone-slide-5.png',
-        'images/bluestone-slide-6.png',
-        'images/bluestone-slide-7.png'
-      ];
-
-      let current = 0;
-
-      function showSlide(index) {
-        current = (index + slides.length) % slides.length;
-        image.src = slides[current];
-        image.alt = `Bluestone Instagram carousel slide ${current + 1} of ${slides.length}`;
-
-        counter.textContent =
-          `${String(current + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
-
-        dots.forEach((dot, i) => {
-          dot.classList.toggle('is-active', i === current);
-        });
-
-        thumbs.forEach((thumb, i) => {
-          thumb.classList.toggle('is-active', i === current);
-        });
-      }
-
-      prev.addEventListener('click', () => showSlide(current - 1));
-      next.addEventListener('click', () => showSlide(current + 1));
-
-      dots.forEach((dot, i) => {
-        dot.addEventListener('click', () => showSlide(i));
-      });
-
-      thumbs.forEach((thumb, i) => {
-        thumb.addEventListener('click', () => showSlide(i));
-      });
-
-      document.addEventListener('keydown', (event) => {
-        if (event.key === 'ArrowLeft') showSlide(current - 1);
-        if (event.key === 'ArrowRight') showSlide(current + 1);
-      });
-    })();
-  </script>
 
 </body>
 </html>
